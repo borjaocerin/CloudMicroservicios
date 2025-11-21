@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package prediction;
+
+service PredictionService {
+  rpc GetPrediction (PredictRequest) returns (PredictReply) {}
+}
+
+message PredictRequest {
+  // enviamos un JSON string con los features (por simplicidad)
+  string json_row = 1;
+}
+
+message PredictReply {
+  string label = 1;
+  double prob = 2;
+  string error = 3;
+}
+
