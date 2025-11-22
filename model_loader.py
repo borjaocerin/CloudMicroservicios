@@ -4,7 +4,7 @@ import joblib
 import pandas as pd
 import os
 from typing import Dict, Any
-
+import numpy as np
 # Lista de columnas que me diste (todas excepto churn)
 FEATURE_COLUMNS = [
  "Age",
@@ -69,7 +69,7 @@ def _ensure_columns(df: pd.DataFrame) -> pd.DataFrame:
     # Añadir columnas faltantes con NaN para que el pipeline no falle.
     for col in FEATURE_COLUMNS:
         if col not in df.columns:
-            df[col] = pd.NA
+            df[col] = np.nan
     # reorder to FEATURE_COLUMNS
     return df[FEATURE_COLUMNS]
 

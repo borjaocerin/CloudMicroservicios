@@ -1,0 +1,10 @@
+pandas
+joblib
+scikit-learn
+fastapi
+uvicorn
+pydantic==1.10.13
+grpcio
+grpcio-tools
+kafka-python
+dill
